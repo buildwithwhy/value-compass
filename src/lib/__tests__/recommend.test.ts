@@ -1820,7 +1820,8 @@ describe('the findings read like answers, not research notes', () => {
   })
 
   it('labels the reason in consumer terms', () => {
-    expect(answerLabel('bolt', 'c_work_training_default', 'unconfirmed')).toBe('Takes effect later')
+    // Bolt's 7 October 2026 start date has passed; what remains conditional is the region.
+    expect(answerLabel('bolt', 'c_work_training_default', 'unconfirmed')).toBe('Depends on where you are')
     expect(answerLabel('lovable', 'c_work_training_default', 'unconfirmed')).toBe('Depends on your plan')
     expect(answerLabel('bolt', 'c_backend_migration', 'unconfirmed')).toBe('Not confirmed')
     expect(answerLabel('bolt', 'c_code_export', 'meets')).toBe('Yes')

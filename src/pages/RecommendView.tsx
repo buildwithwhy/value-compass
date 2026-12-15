@@ -1590,8 +1590,8 @@ export function RecommendView() {
           </details>
 
           <p className="text-xs leading-relaxed text-slate-500">
-            {poolSize} products in this category, researched most recently on{' '}
-            {categoryDef.researched_on}. We compare documented policies and relationships, not
+            {poolSize} products in this category, researched on {categoryDef.researched_on}.{' '}
+            {categoryDef.rechecked_note ? `${categoryDef.rechecked_note} ` : ''}We compare documented policies and relationships, not
             tested product quality.{' '}
             <Link to="/about" className="text-teal-700 underline underline-offset-2">
               How this works
