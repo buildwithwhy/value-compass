@@ -87,6 +87,13 @@ export default function App() {
           <Link to="/graph" className="underline underline-offset-2 hover:text-slate-700">
             Ownership graph
           </Link>
+          {' · '}
+          <a
+            href="https://www.hopperlace.tech"
+            className="underline underline-offset-2 hover:text-slate-700"
+          >
+            A Hopperlace product
+          </a>
         </footer>
       </div>
     </PrioritiesProvider>
