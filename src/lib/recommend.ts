@@ -196,6 +196,8 @@ export interface PilotCategoryDef {
   label: string
   definition: string
   researched_on: string
+  rechecked_on?: string
+  rechecked_note?: string
   scope_note?: string
 }
 export const categories = raw.categories as PilotCategoryDef[]
@@ -341,13 +343,15 @@ export type AnswerLabel =
   | 'Depends on your plan'
   | 'Published policies disagree'
   | 'Takes effect later'
+  | 'Depends on where you are'
   | 'Not confirmed'
 
 export function answerLabel(altId: string, critId: string, verdict: Verdict): AnswerLabel {
   if (verdict === 'meets') return 'Yes'
   if (verdict === 'fails') return 'No'
   const a = assessmentFor(altId, critId)
-  if (a?.effective_from) return 'Takes effect later'
+  if (a?.effective_from && a.effective_from > todayISO()) return 'Takes effect later'
+  if (a?.regions_excluded?.length) return 'Depends on where you are'
   if (a?.by_plan) return 'Depends on your plan'
   // Read the recorded kind, never the prose. Matching /conflict/ against the
   // free-text note labelled Claude's stake finding "Published policies
@@ -1356,7 +1360,7 @@ export function buildAdvice(input: RecommendationInput, result?: RecommendationR
           `${o.alternative.product}: this does not apply in ${a.regions_excluded.join(', ')}.`,
         )
       }
-      if (a?.effective_from) {
+      if (a?.effective_from && a.effective_from > todayISO()) {
         conditions.push(`${o.alternative.product}: this takes effect from ${a.effective_from}.`)
       }
     }

@@ -136,7 +136,7 @@ export function HomeView() {
             key={c.id}
             to={c.id === DEFAULT_CATEGORY ? '/recommend' : `/recommend/${c.id}`}
             title={c.label}
-            body={`${alternativesIn(c.id).length} researched, most recently on ${c.researched_on}. ${c.definition}`}
+            body={`${alternativesIn(c.id).length} researched in ${monthYear(c.researched_on)}${c.rechecked_on ? `; data-training policies re-checked ${c.rechecked_on}` : ''}. ${c.definition}`}
             cta="See the options"
           />
         ))}
@@ -235,4 +235,10 @@ export function HomeView() {
 
     </div>
   )
+}
+
+function monthYear(iso: string): string {
+  const [y, m] = iso.split('-')
+  const names = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
+  return `${names[Number(m) - 1] ?? ''} ${y}`.trim()
 }
