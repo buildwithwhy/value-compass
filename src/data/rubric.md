@@ -1,4 +1,4 @@
-# Value Compass — Measurement Rubric (v1, design draft)
+# ValueCompass — Measurement Rubric (v1, design draft)
 
 **Purpose:** Define the five normative axes and a scoring rubric *before* gathering evidence, so scoring is consistent and defensible. This is the "what" layer for the maker directory.
 

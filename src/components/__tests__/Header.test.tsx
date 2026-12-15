@@ -38,7 +38,7 @@ describe('Header', () => {
   it('marks only the brand link as current on the home route', () => {
     mountHeader()
 
-    const brand = screen.getByRole('link', { name: /Value Compass/ })
+    const brand = screen.getByRole('link', { name: /ValueCompass/ })
     expect(brand).toHaveAttribute('href', '/')
     expect(brand).toHaveAttribute('aria-current', 'page')
     expect(screen.getByRole('link', { name: 'Compare tools' })).not.toHaveAttribute(
@@ -57,7 +57,7 @@ describe('Header', () => {
       'aria-current',
       'page',
     )
-    expect(screen.getByRole('link', { name: /Value Compass/ })).not.toHaveAttribute(
+    expect(screen.getByRole('link', { name: /ValueCompass/ })).not.toHaveAttribute(
       'aria-current',
     )
   })

@@ -1,5 +1,5 @@
 // ---------------------------------------------------------------------------
-// export-api.mjs — build-time machine-readable export of the Value Compass
+// export-api.mjs — build-time machine-readable export of the ValueCompass
 // dataset to public/api/v1/, sibling to build-evidence.mjs.
 //
 // It invents nothing. It re-publishes the reviewed dataset (makers.json,
@@ -48,7 +48,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 export const API_VERSION = 'v1'
 export const LICENSE = 'CC BY 4.0'
 export const LICENSE_URL = 'https://creativecommons.org/licenses/by/4.0/'
-export const DEFAULT_SITE_URL = 'https://buildwithwhy.github.io/value-compass/'
+export const DEFAULT_SITE_URL = 'https://valuecompass.hopperlace.tech/'
 
 // Same shape the app's own coordinates tests enforce: a slug or id is
 // lowercase words joined by single hyphens — no spaces, no '/'.
@@ -201,7 +201,7 @@ export function normalizeMakers(makersFile, evidenceFile, generatedAt) {
     }
   })
   return {
-    _meta: fileMeta('Value Compass — scored makers', generatedAt, {
+    _meta: fileMeta('ValueCompass — scored makers', generatedAt, {
       count: makers.length,
       polarity: makersFile._meta.polarity,
       scale: makersFile._meta.scale,
@@ -243,7 +243,7 @@ export function normalizeFunders(fundersFile, makerIndex, generatedAt) {
     }
   })
   const payload = {
-    _meta: fileMeta('Value Compass — important funder nodes (parent-rolled-up)', generatedAt, {
+    _meta: fileMeta('ValueCompass — important funder nodes (parent-rolled-up)', generatedAt, {
       count: funders.length,
       rollup_rule: fundersFile._meta.rollup_rule,
       inclusion_rule: fundersFile._meta.inclusion_rule,
@@ -301,7 +301,7 @@ export function normalizeEvidence(evidenceFile, makerIndex, funderIndex, generat
   fail(orphans, 'evidence.json export: orphaned keys (data drift)')
 
   return {
-    _meta: fileMeta('Value Compass — evidence classification', generatedAt, {
+    _meta: fileMeta('ValueCompass — evidence classification', generatedAt, {
       generated_by: 'scripts/export-api.mjs (normalized from src/data/evidence.json; classifications unchanged)',
       unresolved_relationship_edges: unresolvedEdges,
       bases: evidenceFile._meta.bases,
@@ -324,7 +324,7 @@ export function normalizeEvidence(evidenceFile, makerIndex, funderIndex, generat
 export function buildManifest(makersPayload, fundersPayload, evidencePayload, ctx) {
   return {
     _meta: {
-      title: 'Value Compass — open data manifest',
+      title: 'ValueCompass — open data manifest',
       api_version: API_VERSION,
       generated_at: ctx.generatedAt,
       license: LICENSE,
@@ -384,11 +384,11 @@ export function buildLlmsTxt(makersPayload, fundersPayload, evidencePayload, man
     Object.entries(entries ?? {})
       .map(([k, v]) => `    - ${k}: ${v}`)
       .join('\n')
-  return `# Value Compass
+  return `# ValueCompass
 
 > Evidence-aware scores for ${counts.makers} AI makers across six axes (transparency, culture/ESG, labour integrity, wealth dispersion, public sharing, open weights / source availability), with the funding network of ${counts.funders} funder nodes. Scores are 0–4 or null/'n/a'; higher = more pro-social. A score is only published where sources support it, and per-axis \`basis\` and \`claim_support\` verdicts say what each score rests on.
 
-A tool for evaluating AI makers through documented practices, ownership and funding relationships, and evidence-aware comparison. It distinguishes sourced facts, Value Compass assessments, research gaps, and insufficient evidence, and never names a universal winner.
+A tool for evaluating AI makers through documented practices, ownership and funding relationships, and evidence-aware comparison. It distinguishes sourced facts, ValueCompass assessments, research gaps, and insufficient evidence, and never names a universal winner.
 
 ## How to read a score
 
@@ -421,7 +421,7 @@ GET-only, no auth, CORS open on /api/*.
 
 ## License
 
-Value Compass's own data — scores, notes, tension hooks, evidence classifications — is licensed ${LICENSE} (${LICENSE_URL}). Third-party material (verbatim quotes in relationships, linked sources) remains with its original owners and is included attribution-only, with pointers to the originals.
+ValueCompass's own data — scores, notes, tension hooks, evidence classifications — is licensed ${LICENSE} (${LICENSE_URL}). Third-party material (verbatim quotes in relationships, linked sources) remains with its original owners and is included attribution-only, with pointers to the originals.
 
 ## Citing
 
@@ -446,7 +446,7 @@ export function buildCatalogJsonLd(makersPayload, fundersPayload, manifest, ctx)
       {
         '@type': 'DataCatalog',
         '@id': `${ctx.siteUrl}#datacatalog`,
-        name: 'Value Compass',
+        name: 'ValueCompass',
         url: ctx.siteUrl,
         description:
           'Evidence-aware scores for AI makers across six pro-social axes, with the funding network behind them.',
@@ -457,7 +457,7 @@ export function buildCatalogJsonLd(makersPayload, fundersPayload, manifest, ctx)
       {
         '@type': 'Dataset',
         '@id': `${ctx.siteUrl}api/${API_VERSION}/#makers-dataset`,
-        name: 'Value Compass — scored makers and funders',
+        name: 'ValueCompass — scored makers and funders',
         description:
           `${makersPayload.makers.length} AI makers scored 0–4 on six axes (transparency, culture/ESG, labour integrity, wealth dispersion, public sharing, open weights / source availability), with per-axis evidence verdicts and a ${fundersPayload.funders.length}-node funder network.`,
         license: LICENSE_URL,
@@ -718,11 +718,11 @@ function standaloneSchema(title, description, properties, defs) {
 
 export function buildStandaloneSchemas(defs, { generatedAt, sourceCommit }) {
   const description = (subject) =>
-    `JSON Schema (2020-12) for the Value Compass open-data payload. Generated ${generatedAt} from commit ${sourceCommit} by scripts/export-api.mjs — do not edit; vocabulary is derived from the data itself. ${subject} Licensed ${LICENSE} (${LICENSE_URL}).`
+    `JSON Schema (2020-12) for the ValueCompass open-data payload. Generated ${generatedAt} from commit ${sourceCommit} by scripts/export-api.mjs — do not edit; vocabulary is derived from the data itself. ${subject} Licensed ${LICENSE} (${LICENSE_URL}).`
   return {
     'api/v1/schemas/makers.schema.json': stableJson(
       standaloneSchema(
-        'Value Compass — makers payload schema',
+        'ValueCompass — makers payload schema',
         description('Scores are 0–4, "n/a", or null; per-axis basis and claim_support carry the evidence verdicts.'),
         { _meta: { $ref: '#/$defs/FileMeta' }, makers: { type: 'array', items: { $ref: '#/$defs/Maker' } } },
         defs,
@@ -730,7 +730,7 @@ export function buildStandaloneSchemas(defs, { generatedAt, sourceCommit }) {
     ),
     'api/v1/schemas/funders.schema.json': stableJson(
       standaloneSchema(
-        'Value Compass — funders payload schema',
+        'ValueCompass — funders payload schema',
         description('makers_backed / owns_outright reference maker ids (slugs); owns_economically may carry id: null public anchors.'),
         { _meta: { $ref: '#/$defs/FileMeta' }, funders: { type: 'array', items: { $ref: '#/$defs/Funder' } } },
         defs,
@@ -738,7 +738,7 @@ export function buildStandaloneSchemas(defs, { generatedAt, sourceCommit }) {
     ),
     'api/v1/schemas/evidence.schema.json': stableJson(
       standaloneSchema(
-        'Value Compass — evidence payload schema',
+        'ValueCompass — evidence payload schema',
         description('The evidence classification layer published as-is; basis, claim_support, and decision_eligible are the controlled fields.'),
         {
           _meta: { $ref: '#/$defs/FileMeta' },
@@ -774,11 +774,11 @@ export function buildOpenApiDocument({ makersPayload, fundersPayload, evidencePa
   return {
     openapi: '3.1.0',
     info: {
-      title: 'Value Compass — open data API',
+      title: 'ValueCompass — open data API',
       version: API_VERSION,
       summary: 'Evidence-aware scores for AI makers across six pro-social axes, with the funding network behind them.',
       description:
-        "Build-time static export of the Value Compass dataset: scored makers, funder nodes with id-joined capital relationships, and the evidence classification layer. Scores are 0–4 or null/'n/a' (higher = more pro-social); per-axis basis and claim_support verdicts say what each score rests on. Every payload carries generated_at and license; the manifest pins source_commit and a content_hash.",
+        "Build-time static export of the ValueCompass dataset: scored makers, funder nodes with id-joined capital relationships, and the evidence classification layer. Scores are 0–4 or null/'n/a' (higher = more pro-social); per-axis basis and claim_support verdicts say what each score rests on. Every payload carries generated_at and license; the manifest pins source_commit and a content_hash.",
       license: { name: LICENSE, url: LICENSE_URL },
     },
     servers: [{ url: siteUrl }],

@@ -1177,7 +1177,7 @@ const summary = {
 
 const out = {
   _meta: {
-    title: 'Value Compass — evidence classification',
+    title: 'ValueCompass — evidence classification',
     generated_by: 'scripts/build-evidence.mjs (re-run after editing makers.json / funders.json)',
     what_this_is:
       'A derived layer. It adds no facts. For every recorded axis assessment it records what the written rationale rests on, which of its sources are about that maker, and whether the score may be shown or compared.',

@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "title": "Value Compass - Scored Maker Dataset",
+    "title": "ValueCompass - Scored Maker Dataset",
     "version": "v5",
     "count": 23,
     "polarity": "ALL axes scored 0-4 where HIGHER = more pro-social (more transparent, better culture/ESG, more labour & supply-chain integrity, more dispersed ownership, more public wealth-sharing, more open weights and source availability). A high-scoring maker draws a large polygon on the compass.",

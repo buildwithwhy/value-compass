@@ -71,7 +71,7 @@ describe('legacy hash deep links', () => {
     // not the 404, not a maker page.
     const tracked = bootFromHash()
     expect(
-      await screen.findByText(/Value Compass — what the companies behind AI tools own/),
+      await screen.findByText(/ValueCompass — what the companies behind AI tools own/),
     ).toBeInTheDocument()
     expect(tracked.current.pathname).toBe('/')
   })
