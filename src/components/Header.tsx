@@ -17,7 +17,7 @@ export function Header() {
         <NavLink to="/" end className="flex items-center gap-2 text-base font-extrabold text-slate-900 sm:text-lg">
           <span aria-hidden>🧭</span>
           <span>
-            Value <span className="text-teal-700">Compass</span>
+            Value<span className="text-teal-700">Compass</span>
           </span>
         </NavLink>
         <nav aria-label="Primary" className="flex flex-wrap items-center gap-x-3 gap-y-1 sm:gap-1">

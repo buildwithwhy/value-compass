@@ -363,16 +363,16 @@ export function sanityCheck(): void {
   const g = buildGraph()
   // eslint-disable-next-line no-console
   console.log(
-    `%c🧭 Value Compass data%c  makers: ${makers.length}  ·  funders: ${funders.length}  ·  resolved funder→maker edges: ${g.resolvedEdgeCount}`,
+    `%c🧭 ValueCompass data%c  makers: ${makers.length}  ·  funders: ${funders.length}  ·  resolved funder→maker edges: ${g.resolvedEdgeCount}`,
     'font-weight:bold;color:#7c3aed',
     'color:inherit',
   )
   if (g.warnings.length) {
-    console.warn(`[Value Compass] ${g.warnings.length} edge warning(s):`)
+    console.warn(`[ValueCompass] ${g.warnings.length} edge warning(s):`)
     for (const w of g.warnings) console.warn('  •', w)
   } else {
     // eslint-disable-next-line no-console
-    console.log('[Value Compass] all funder→maker edges resolved cleanly.')
+    console.log('[ValueCompass] all funder→maker edges resolved cleanly.')
   }
 }
 

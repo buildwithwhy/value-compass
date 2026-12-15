@@ -76,7 +76,7 @@ export default function App() {
         </main>
         <footer className="border-t border-slate-200 bg-white px-4 py-3 text-center text-xs leading-relaxed text-slate-500">
           <span className="mb-1 block">
-            Value Compass — what the companies behind AI tools own, take money from, and have put
+            ValueCompass — what the companies behind AI tools own, take money from, and have put
             on the record. We publish documented findings with their scope and sources; where our
             research has established nothing, we say so rather than guess.
           </span>

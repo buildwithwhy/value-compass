@@ -46,7 +46,7 @@ export function GraphView() {
 
   // Log any unresolved-edge warnings once (per build prompt).
   useEffect(() => {
-    for (const w of graph.warnings) console.warn('[Value Compass]', w)
+    for (const w of graph.warnings) console.warn('[ValueCompass]', w)
   }, [graph.warnings])
 
   // Measure container.

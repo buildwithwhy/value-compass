@@ -1297,7 +1297,7 @@ export function RecommendView() {
             </div>
           </section>
 
-          {/* Step 1b — the coarse layer: the six axes Value Compass scores.
+          {/* Step 1b — the coarse layer: the six axes ValueCompass scores.
               The questions above drive the advice; this orders the results
               once they are shown. Optional — the questions work without it. */}
           <section className="mt-4 rounded-xl border border-slate-200 bg-white p-4">

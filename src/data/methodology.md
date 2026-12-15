@@ -1,6 +1,6 @@
-# How Value Compass works
+# How ValueCompass works
 
-Value Compass records who is behind AI products — the companies, who owns and funds
+ValueCompass records who is behind AI products — the companies, who owns and funds
 them, and what has been documented about their practices and commitments. This page
 explains what we measure, how we score it, and what we do when the evidence runs out.
 
